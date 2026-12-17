@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FlowlyCof — Homepage
 
-## Getting Started
+A premium coffee-brand homepage built with **Next.js 16 (App Router)**, **React 19**, **TypeScript**,
+**Tailwind CSS 4**, **shadcn/ui**, **Motion** and **React Three Fiber**.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install      # first time only
+npm run dev      # http://localhost:3000, reloads as you edit
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Production build:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build
+npm start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project structure
 
-## Learn More
+```
+app/
+  layout.tsx            Fonts (next/font: Syne, Instrument Serif, Manrope), metadata, icon sprite
+  page.tsx              The homepage, section by section
+  globals.css           Tailwind + shadcn tokens mapped to the FlowlyCof palette, then the design system
+  icon.svg              Favicon
+components/
+  ui/                   shadcn/ui components (the shadcn CLI adds new ones here)
+    coffee-gravity.tsx  3D hero: coffee planet, ring of grounds, orbiting bean belt (React Three Fiber)
+    tabs.tsx, button.tsx
+  site/                 Homepage sections and building blocks
+    site-header.tsx     Glass header, active-section nav, scroll progress bar, mobile menu
+    hero.tsx            Masked headline animation, parallax labels, lazy-loaded 3D scene + photo fallback
+    sections.tsx        Marquee, collection, menu, story, quality, gallery, CTA, footer
+    product-card.tsx    Drink card with spring 3D tilt
+    menu-board.tsx      Menu tabs (shadcn Tabs)
+    story-collage.tsx   Scroll-parallax photo collage
+    reveal.tsx          Scroll reveal wrapper (Motion)
+    icons.tsx           Brand SVG sprite, logo, value and social icons
+lib/
+  content.ts            All copy, prices, menu items, contact details and gallery images
+  utils.ts              shadcn `cn()` helper
+public/img/             Optimized WebP photography
+static-site/            The original dependency-free HTML/CSS/JS version (opens with a double-click)
+```
 
-To learn more about Next.js, take a look at the following resources:
+Why `components/ui`: it is the folder shadcn's CLI writes to (see `components.json`), so components added
+later with `npx shadcn@latest add <name>` land next to the existing ones and share the same `@/lib/utils`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Editing content
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Change text, prices, menu items, phone number and images in `lib/content.ts`.
+Brand colours are available as Tailwind classes (`bg-espresso`, `text-caramel`, `bg-cream`, `text-burnt`,
+`bg-beige`, `bg-coffee`) and as CSS variables in `app/globals.css`.
 
-## Deploy on Vercel
+## Notes
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Ordering: there is no checkout yet. Order buttons scroll to the Menu section, which offers
+  "Call 055 755 3878" (dials +233 55 755 3878).
+- Placeholders to replace before launch: email, street address, opening hours, social profile URLs,
+  menu prices and the story stats.
+- Set `NEXT_PUBLIC_SITE_URL` to the live domain when deploying (used for social share images).
+- Motion respects `prefers-reduced-motion`; the 3D scene pauses when off screen and falls back to a photo
+  when WebGL is unavailable.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Photo credits
+
+All photos are from [Unsplash](https://unsplash.com) under the Unsplash License. Photo IDs are listed in
+`static-site/README.md`.

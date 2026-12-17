@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FlowlyCof — Coffee, Reimagined.</title>
+  <meta name="description" content="FlowlyCof is a modern coffee house: carefully selected beans, thoughtfully crafted drinks and unforgettable flavours for those who appreciate every sip.">
+  <meta name="theme-color" content="#35170F">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+  <!-- Reusable SVG symbols -->
+  <svg width="0" height="0" class="sr-only" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="beanFill" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#7A3A24"/>
+        <stop offset=".55" stop-color="#4A2015"/>
+        <stop offset="1" stop-color="#2A110A"/>
+      </linearGradient>
+    </defs>
+    <symbol id="i-bean" viewBox="0 0 40 56">
+      <ellipse cx="20" cy="28" rx="17" ry="25" fill="url(#beanFill)"/>
+      <ellipse cx="14" cy="18" rx="5" ry="9" fill="#fff" opacity=".12"/>
+      <path d="M21 5c-7 8 6 17-1 25s5 15 0 21" fill="none" stroke="#1E0B06" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24">
+      <path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 24 24">
+      <path d="M12 0c.8 6.6 5.4 11.2 12 12-6.6.8-11.2 5.4-12 12-.8-6.6-5.4-11.2-12-12C6.6 11.2 11.2 6.6 12 0z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-logo" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="19" fill="currentColor"/>
+      <path d="M21 7c-7 6 6 13-1 19s3 8 1 8" fill="none" stroke="#F6F0E6" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="29" cy="12" r="2.4" fill="#C9824B"/>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" data-header>
+    <div class="container site-header__inner">
+      <a class="logo" href="#home" aria-label="FlowlyCof — back to top">
+        <svg class="logo__mark" aria-hidden="true"><use href="#i-logo"/></svg>
+        <span class="logo__word">Flowly<em>Cof</em></span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="#home">Home</a></li>
+          <li><a class="nav__link" href="#coffee">Our Coffee</a></li>
+          <li><a class="nav__link" href="#menu">Menu</a></li>
+          <li><a class="nav__link" href="#story">Our Story</a></li>
+          <li><a class="nav__link" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a class="btn btn--primary btn--sm site-header__cta" href="#menu">
+        Order Now
+        <svg class="btn__icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+        <span class="sr-only" data-menu-label>Open menu</span>
+        <span class="menu-toggle__bar" aria-hidden="true"></span>
+        <span class="menu-toggle__bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobile-menu" data-mobile-menu inert>
+    <nav class="mobile-menu__nav" aria-label="Mobile">
+      <ol class="mobile-menu__list">
+        <li><a href="#home"><span>01</span>Home</a></li>
+        <li><a href="#coffee"><span>02</span>Our Coffee</a></li>
+        <li><a href="#menu"><span>03</span>Menu</a></li>
+        <li><a href="#story"><span>04</span>Our Story</a></li>
+        <li><a href="#contact"><span>05</span>Contact</a></li>
+      </ol>
+    </nav>
+    <div class="mobile-menu__foot">
+      <a class="btn btn--primary btn--block" href="#menu">
+        Order Now
+        <svg class="btn__icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </a>
+      <p>Open daily · 7am – 8pm</p>
+    </div>
+  </div>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero__glow" aria-hidden="true"></div>
+
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow reveal">Crafted for the curious</p>
+          <h1 class="hero__title" id="hero-title">
+            <span class="hero__line reveal" style="--d:.08s">Coffee,</span>
+            <span class="hero__line hero__line--accent reveal" style="--d:.16s">Reimagined.</span>
+          </h1>
+          <p class="hero__lead reveal" style="--d:.24s">
+            Discover a new perspective on coffee. Carefully selected beans, thoughtfully crafted drinks, and unforgettable flavours — made for those who appreciate every sip.
+          </p>
+          <div class="hero__ctas reveal" style="--d:.32s">
+            <a class="btn btn--primary" href="#coffee">
+              Explore Our Coffee
+              <svg class="btn__icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="#menu">Order Now</a>
+          </div>
+          <a class="hero__scroll reveal" style="--d:.4s" href="#coffee">
+            <span class="hero__scroll-line" aria-hidden="true"></span>
+            Scroll to discover
+          </a>
+        </div>
+
+        <div class="hero__visual" data-parallax>
+          <div class="hero__orb" aria-hidden="true"></div>
+          <div class="hero__ring" aria-hidden="true"><span class="hero__ring-dot"></span></div>
+
+          <div class="hero__scene" data-hero-scene role="img"
+               aria-label="An interactive 3D coffee planet, marbled like a latte, circled by a ring of coffee grounds and orbiting coffee beans"></div>
+
+          <figure class="hero__frame" data-depth="0.4">
+            <img
+              src="assets/img/hero-1200.webp"
+              srcset="assets/img/hero-640.webp 640w, assets/img/hero-1200.webp 960w"
+              sizes="(max-width: 860px) 78vw, 440px"
+              width="960" height="1200"
+              alt="A tall glass of iced coffee with cream swirling through dark cold brew, ice cubes catching the light"
+              loading="lazy">
+          </figure>
+
+          <svg class="hero__seal" viewBox="0 0 200 200" aria-hidden="true" data-depth="1.1">
+            <defs><path id="sealPath" d="M100 100m-74 0a74 74 0 1 1 148 0a74 74 0 1 1-148 0"/></defs>
+            <circle cx="100" cy="100" r="98" fill="#35170F"/>
+            <circle cx="100" cy="100" r="52" fill="none" stroke="#C9824B" stroke-opacity=".5"/>
+            <text><textPath href="#sealPath">SMALL BATCH • SLOW ROASTED • FLOWLYCOF • </textPath></text>
+            <use href="#i-bean" x="84" y="78" width="32" height="44"/>
+          </svg>
+
+          <p class="chip chip--a" data-depth="1.4"><span class="chip__dot" aria-hidden="true"></span>100% Arabica</p>
+          <p class="chip chip--b" data-depth="1.8"><span class="chip__dot" aria-hidden="true"></span>Slow Roasted</p>
+          <p class="chip chip--c" data-depth="1.2"><span class="chip__dot" aria-hidden="true"></span>Made With Passion</p>
+
+          <svg class="bean bean--1" aria-hidden="true" data-depth="2.4"><use href="#i-bean"/></svg>
+          <svg class="bean bean--2" aria-hidden="true" data-depth="1.6"><use href="#i-bean"/></svg>
+          <svg class="bean bean--3" aria-hidden="true" data-depth="3"><use href="#i-bean"/></svg>
+          <svg class="bean bean--4" aria-hidden="true" data-depth="2"><use href="#i-bean"/></svg>
+
+          <p class="hero__hint" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Drag to spin · Tap the planet
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Velvet Mocha</span><svg><use href="#i-star"/></svg>
+        <span class="serif">Golden Caramel Latte</span><svg><use href="#i-star"/></svg>
+        <span>Midnight Cold Brew</span><svg><use href="#i-star"/></svg>
+        <span class="serif">Slow Roasted</span><svg><use href="#i-star"/></svg>
+        <span>100% Arabica</span><svg><use href="#i-star"/></svg>
+        <span>Velvet Mocha</span><svg><use href="#i-star"/></svg>
+        <span class="serif">Golden Caramel Latte</span><svg><use href="#i-star"/></svg>
+        <span>Midnight Cold Brew</span><svg><use href="#i-star"/></svg>
+        <span class="serif">Slow Roasted</span><svg><use href="#i-star"/></svg>
+        <span>100% Arabica</span><svg><use href="#i-star"/></svg>
+      </div>
+    </div>
+
+    <!-- ============ COLLECTION ============ -->
+    <section class="section collection" id="coffee" aria-labelledby="coffee-title">
+      <div class="container">
+        <header class="section-head">
+          <div>
+            <p class="eyebrow reveal">Signature collection</p>
+            <h2 class="section-title reveal" id="coffee-title" style="--d:.08s">Three cups. <em>One obsession.</em></h2>
+          </div>
+          <div class="section-head__aside reveal" style="--d:.16s">
+            <p>Our signature drinks, each built on a house espresso roasted in small batches every week.</p>
+            <a class="link-arrow" href="#menu">View the full menu <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </header>
+
+        <div class="products">
+          <article class="product reveal" data-tilt>
+            <div class="product__media">
+              <img src="assets/img/mocha.webp" width="720" height="900" loading="lazy" decoding="async"
+                   alt="Overhead view of a mocha in a white cup with a fern of latte art on a dark wooden table">
+              <span class="product__index" aria-hidden="true">01</span>
+              <span class="product__tag">Hot</span>
+            </div>
+            <div class="product__body">
+              <div class="product__row">
+                <h3 class="product__name">Velvet Mocha</h3>
+                <p class="product__price"><span class="sr-only">Price: </span>$5.40</p>
+              </div>
+              <p class="product__desc">Espresso, rich chocolate, and silky milk combined into a smooth, indulgent experience.</p>
+              <div class="product__foot">
+                <p class="product__notes">Cocoa · Velvet · Rich</p>
+                <a class="product__cta" href="#menu" aria-label="Order Velvet Mocha">
+                  Order <span class="product__cta-icon"><svg aria-hidden="true"><use href="#i-arrow-up"/></svg></span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product product--offset reveal" style="--d:.1s" data-tilt>
+            <div class="product__media">
+              <img src="assets/img/latte.webp" width="720" height="900" loading="lazy" decoding="async"
+                   alt="A caramel latte in a clear double-walled glass topped with heart latte art on a warm wooden bar">
+              <span class="product__index" aria-hidden="true">02</span>
+              <span class="product__tag">Fan favourite</span>
+            </div>
+            <div class="product__body">
+              <div class="product__row">
+                <h3 class="product__name">Golden Caramel Latte</h3>
+                <p class="product__price"><span class="sr-only">Price: </span>$5.80</p>
+              </div>
+              <p class="product__desc">Smooth espresso blended with creamy milk and rich caramel notes.</p>
+              <div class="product__foot">
+                <p class="product__notes">Caramel · Creamy · Warm</p>
+                <a class="product__cta" href="#menu" aria-label="Order Golden Caramel Latte">
+                  Order <span class="product__cta-icon"><svg aria-hidden="true"><use href="#i-arrow-up"/></svg></span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product reveal" style="--d:.2s" data-tilt>
+            <div class="product__media product__media--light">
+              <img src="assets/img/coldbrew.webp" width="720" height="900" loading="lazy" decoding="async"
+                   alt="Dark cold brew in a clear glass mug casting a long amber shadow across a pale surface">
+              <span class="product__index" aria-hidden="true">03</span>
+              <span class="product__tag">Iced</span>
+            </div>
+            <div class="product__body">
+              <div class="product__row">
+                <h3 class="product__name">Midnight Cold Brew</h3>
+                <p class="product__price"><span class="sr-only">Price: </span>$4.90</p>
+              </div>
+              <p class="product__desc">Slow-steeped coffee with a bold, refreshing finish.</p>
+              <div class="product__foot">
+                <p class="product__notes">Bold · Smooth · Crisp</p>
+                <a class="product__cta" href="#menu" aria-label="Order Midnight Cold Brew">
+                  Order <span class="product__cta-icon"><svg aria-hidden="true"><use href="#i-arrow-up"/></svg></span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MENU ============ -->
+    <section class="section menu" id="menu" aria-labelledby="menu-title">
+      <div class="container menu__grid">
+        <div class="menu__intro">
+          <p class="eyebrow reveal">Order ahead</p>
+          <h2 class="section-title reveal" id="menu-title" style="--d:.08s">The <em>menu.</em></h2>
+          <p class="reveal" style="--d:.16s">Order by phone and skip the line — your drink will be ready for pickup in about 10 minutes. Oat, almond and whole milk are always free.</p>
+          <div class="menu__actions reveal" style="--d:.24s">
+            <a class="btn btn--primary" href="tel:+233557553878">
+              Call to order
+              <svg class="btn__icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="#contact">Find the café</a>
+          </div>
+          <p class="menu__note reveal" style="--d:.3s">Online checkout is coming soon. For now, call the bar or visit us in store.</p>
+        </div>
+
+        <div class="menu__board reveal" style="--d:.12s">
+          <div class="tabs" role="tablist" aria-label="Menu categories" data-tabs>
+            <button class="tabs__tab" role="tab" type="button" id="tab-hot" aria-controls="panel-hot" aria-selected="true">Hot</button>
+            <button class="tabs__tab" role="tab" type="button" id="tab-cold" aria-controls="panel-cold" aria-selected="false" tabindex="-1">Cold</button>
+            <button class="tabs__tab" role="tab" type="button" id="tab-bakery" aria-controls="panel-bakery" aria-selected="false" tabindex="-1">Bakery</button>
+            <span class="tabs__indicator" aria-hidden="true"></span>
+          </div>
+
+          <div class="tabs__panel" role="tabpanel" id="panel-hot" aria-labelledby="tab-hot" tabindex="0">
+            <ul class="menu-list">
+              <li><div><h3>Velvet Mocha</h3><p>Espresso, dark chocolate, silky milk</p></div><span>$5.40</span></li>
+              <li><div><h3>Golden Caramel Latte</h3><p>Espresso, house caramel, steamed milk</p></div><span>$5.80</span></li>
+              <li><div><h3>Flat White</h3><p>Double ristretto, micro-foam</p></div><span>$4.60</span></li>
+              <li><div><h3>Cortado</h3><p>Equal parts espresso and warm milk</p></div><span>$4.20</span></li>
+              <li><div><h3>Espresso</h3><p>Our seasonal house blend</p></div><span>$3.20</span></li>
+            </ul>
+          </div>
+          <div class="tabs__panel" role="tabpanel" id="panel-cold" aria-labelledby="tab-cold" tabindex="0" hidden>
+            <ul class="menu-list">
+              <li><div><h3>Midnight Cold Brew</h3><p>Steeped 18 hours, served over ice</p></div><span>$4.90</span></li>
+              <li><div><h3>Iced Caramel Cloud</h3><p>Cold brew, caramel cold foam</p></div><span>$5.60</span></li>
+              <li><div><h3>Espresso Tonic</h3><p>Double shot, tonic, orange peel</p></div><span>$5.20</span></li>
+              <li><div><h3>Iced Velvet Mocha</h3><p>Chocolate, espresso, cold milk</p></div><span>$5.60</span></li>
+            </ul>
+          </div>
+          <div class="tabs__panel" role="tabpanel" id="panel-bakery" aria-labelledby="tab-bakery" tabindex="0" hidden>
+            <ul class="menu-list">
+              <li><div><h3>Butter Croissant</h3><p>Laminated daily in house</p></div><span>$3.60</span></li>
+              <li><div><h3>Cardamom Bun</h3><p>Brown sugar, toasted cardamom</p></div><span>$4.10</span></li>
+              <li><div><h3>Espresso Banana Bread</h3><p>Walnut crumb, espresso glaze</p></div><span>$3.90</span></li>
+              <li><div><h3>Salted Cocoa Cookie</h3><p>Dark chocolate, flaky salt</p></div><span>$3.20</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STORY ============ -->
+    <section class="section story" id="story" aria-labelledby="story-title">
+      <div class="container story__grid">
+        <div class="story__collage" aria-label="Moments from the FlowlyCof bar">
+          <figure class="story__img story__img--tall reveal">
+            <img src="assets/img/story-pour.webp" width="800" height="1000" loading="lazy" decoding="async"
+                 alt="A barista slowly pouring hot water from a gooseneck kettle into a pour-over brewer">
+          </figure>
+          <figure class="story__img story__img--round reveal" style="--d:.15s">
+            <img src="assets/img/story-beans.webp" width="600" height="600" loading="lazy" decoding="async"
+                 alt="Close-up of freshly roasted coffee beans with a glossy, chestnut-brown finish">
+          </figure>
+          <figure class="story__img story__img--wide reveal" style="--d:.25s">
+            <img src="assets/img/story-milk.webp" width="900" height="640" loading="lazy" decoding="async"
+                 alt="Steamed milk being poured into a cappuccino held in a hand, forming latte art">
+          </figure>
+          <p class="story__stamp reveal" style="--d:.3s" aria-hidden="true">Est.<br><strong>2026</strong></p>
+        </div>
+
+        <div class="story__copy">
+          <p class="eyebrow reveal">Our story</p>
+          <h2 class="section-title reveal" id="story-title" style="--d:.08s">More than your <em>daily</em> coffee.</h2>
+          <p class="story__lead reveal" style="--d:.16s">
+            FlowlyCof began with a simple idea: the everyday cup deserves the same care as a special occasion.
+          </p>
+          <p class="reveal" style="--d:.22s">
+            We source thoughtfully from growers we know, roast slowly to bring out each bean's character, and craft every drink by hand — so your morning ritual feels a little more like a moment worth keeping.
+          </p>
+          <dl class="stats reveal" style="--d:.3s">
+            <div><dt>Single origins on rotation</dt><dd>12</dd></div>
+            <div><dt>Hours of slow steeping</dt><dd>18</dd></div>
+            <div><dt>Shortcuts taken</dt><dd>0</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ QUALITY ============ -->
+    <section class="section quality" aria-labelledby="quality-title">
+      <div class="container">
+        <header class="quality__head">
+          <p class="eyebrow reveal">The FlowlyCof standard</p>
+          <h2 class="section-title section-title--center reveal" id="quality-title" style="--d:.08s">Every cup, <em>considered.</em></h2>
+        </header>
+        <ul class="values">
+          <li class="value reveal">
+            <span class="value__icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><ellipse cx="16" cy="16" rx="8.5" ry="12.5" transform="rotate(25 16 16)"/><path d="M17.5 4.5c-4.5 5 3.5 10-1 15.5s1 7 .5 8"/></svg>
+            </span>
+            <span class="value__num" aria-hidden="true">01</span>
+            <h3>Carefully Selected</h3>
+            <p>Quality beans chosen for their flavour and character.</p>
+          </li>
+          <li class="value reveal" style="--d:.1s">
+            <span class="value__icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="10"/><circle cx="16" cy="16" r="3.5"/><path d="M16 2v6M16 24v6M2 16h6M24 16h6"/></svg>
+            </span>
+            <span class="value__num" aria-hidden="true">02</span>
+            <h3>Crafted With Precision</h3>
+            <p>Every cup prepared with attention to detail.</p>
+          </li>
+          <li class="value reveal" style="--d:.2s">
+            <span class="value__icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><path d="M6 13h17v6a7 7 0 0 1-7 7h-3a7 7 0 0 1-7-7v-6z"/><path d="M23 15h1.5a3.5 3.5 0 0 1 0 7H22"/><path d="M11 4c-1.5 2 1.5 3 0 5M16 4c-1.5 2 1.5 3 0 5"/></svg>
+            </span>
+            <span class="value__num" aria-hidden="true">03</span>
+            <h3>Made to Be Enjoyed</h3>
+            <p>Memorable coffee for everyday moments.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ GALLERY ============ -->
+    <section class="section gallery" aria-labelledby="gallery-title">
+      <div class="container">
+        <header class="section-head">
+          <div>
+            <p class="eyebrow reveal">Life at the bar</p>
+            <h2 class="section-title reveal" id="gallery-title" style="--d:.08s">Little moments, <em>well brewed.</em></h2>
+          </div>
+          <div class="section-head__aside reveal" style="--d:.16s">
+            <p>Slow mornings, shared cups and the quiet craft behind every pour. This is what a day at FlowlyCof looks like.</p>
+            <a class="link-arrow" href="https://www.instagram.com/" target="_blank" rel="noopener">Follow us on Instagram <svg aria-hidden="true"><use href="#i-arrow-up"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+          </div>
+        </header>
+
+        <div class="gallery__grid">
+          <figure class="gallery__item gallery__item--bar reveal" style="--d:0s">
+            <img src="assets/img/gallery-bar.webp" width="1200" height="700" loading="lazy" decoding="async"
+                 alt="A bright café bar with pendant lights, a chalkboard menu and an espresso machine on the counter">
+            <figcaption>The bar</figcaption>
+          </figure>
+          <figure class="gallery__item gallery__item--plants reveal" style="--d:0.08s">
+            <img src="assets/img/gallery-plants.webp" width="700" height="1000" loading="lazy" decoding="async"
+                 alt="Three cappuccinos with rosetta latte art on a wooden table surrounded by green plants">
+            <figcaption>Latte art, daily</figcaption>
+          </figure>
+          <figure class="gallery__item gallery__item--cheers reveal" style="--d:0.16s">
+            <img src="assets/img/gallery-cheers.webp" width="900" height="900" loading="lazy" decoding="async"
+                 alt="Friends raising cups of latte and iced coffee together over a table">
+            <figcaption>Shared cups</figcaption>
+          </figure>
+          <figure class="gallery__item gallery__item--board reveal" style="--d:0.08s">
+            <img src="assets/img/gallery-board.webp" width="900" height="700" loading="lazy" decoding="async"
+                 alt="A portafilter, ground coffee, whole beans and a latte laid out on a rustic wooden board">
+            <figcaption>From bean to cup</figcaption>
+          </figure>
+          <figure class="gallery__item gallery__item--espresso reveal" style="--d:0.16s">
+            <img src="assets/img/gallery-espresso.webp" width="700" height="700" loading="lazy" decoding="async"
+                 alt="A single espresso with golden crema in a small glass on a saucer">
+            <figcaption>The perfect shot</figcaption>
+          </figure>
+          <figure class="gallery__item gallery__item--cozy reveal" style="--d:0.24s">
+            <img src="assets/img/gallery-cozy.webp" width="700" height="1000" loading="lazy" decoding="async"
+                 alt="A latte on a marble tray beside dried flowers on soft white linen">
+            <figcaption>Slow mornings</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="cta" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta__panel">
+          <div class="cta__glow" aria-hidden="true"></div>
+          <div class="cta__copy">
+            <p class="eyebrow eyebrow--light reveal">Ready when you are</p>
+            <h2 class="cta__title reveal" id="cta-title" style="--d:.08s">Your next favourite cup <em>starts here.</em></h2>
+            <p class="reveal" style="--d:.16s">Good coffee makes ordinary moments extraordinary. Find your next favourite with FlowlyCof.</p>
+            <a class="btn btn--light reveal" style="--d:.24s" href="#menu">
+              Order Your Coffee
+              <svg class="btn__icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+          </div>
+          <figure class="cta__media reveal" style="--d:.12s">
+            <img src="assets/img/cta.webp" width="720" height="900" loading="lazy" decoding="async"
+                 alt="An iced mocha in a takeaway cup with a straw, layered chocolate and cream visible through the cup">
+          </figure>
+          <svg class="bean cta__bean cta__bean--1" aria-hidden="true"><use href="#i-bean"/></svg>
+          <svg class="bean cta__bean cta__bean--2" aria-hidden="true"><use href="#i-bean"/></svg>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a class="logo logo--light" href="#home" aria-label="FlowlyCof — back to top">
+            <svg class="logo__mark" aria-hidden="true"><use href="#i-logo"/></svg>
+            <span class="logo__word">Flowly<em>Cof</em></span>
+          </a>
+          <p>Thoughtfully sourced, slowly roasted and carefully crafted coffee for everyday moments that deserve a little more.</p>
+          <ul class="socials" aria-label="Social media">
+            <li><a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="FlowlyCof on Instagram (opens in a new tab)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg>
+            </a></li>
+            <li><a href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="FlowlyCof on TikTok (opens in a new tab)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2.5c.4 2.3 1.9 3.9 4.2 4.2v3.1a7.4 7.4 0 0 1-4.2-1.3v6.6a5.9 5.9 0 1 1-5.9-5.9c.3 0 .6 0 .9.1v3.2a2.8 2.8 0 1 0 1.9 2.6V2.5h3.1z"/></svg>
+            </a></li>
+            <li><a href="https://x.com/" target="_blank" rel="noopener" aria-label="FlowlyCof on X (opens in a new tab)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.7 8 10.3h-6.2l-4.9-6.3L5.4 21H2.3l7.2-8.2L1.9 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg>
+            </a></li>
+            <li><a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="FlowlyCof on Facebook (opens in a new tab)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.6 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21h3.1z"/></svg>
+            </a></li>
+          </ul>
+        </div>
+
+        <nav class="footer__col" aria-label="Footer">
+          <h2 class="footer__heading">Explore</h2>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#coffee">Our Coffee</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#story">Our Story</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer__col">
+          <h2 class="footer__heading">Visit</h2>
+          <address>
+            <p>12 Crema Street<br>Your City, 00000</p>
+            <p>Mon – Fri · 7am – 8pm<br>Sat – Sun · 8am – 6pm</p>
+          </address>
+        </div>
+
+        <div class="footer__col">
+          <h2 class="footer__heading">Contact</h2>
+          <ul>
+            <li><a href="tel:+233557553878">055 755 3878</a></li>
+            <li><a href="mailto:hello@flowlycof.com">hello@flowlycof.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="footer__giant" aria-hidden="true">Flowly<em>Cof</em></p>
+
+      <div class="footer__bottom">
+        <p>&copy; <span data-year>2026</span> FlowlyCof. All rights reserved.</p>
+        <a class="link-arrow link-arrow--light" href="#home">Back to top <svg aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/hero-scene.js" defer></script>
+</body>
+</html>
